@@ -6,21 +6,26 @@
 <title>E3 · Conselhos Vivos</title>
 <meta name="description" content="Apresentação da E3 do Conselhos Vivos: camada analítica transformada, testada e orquestrada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Apresentação da E3. Palco fixo de 1280×720, escalado para caber na janela.
    Navegação: ← → espaço PageUp PageDown Home End; F tela cheia; o número do slide fica no #. */
 :root{
-  --bg:#f6f7f4; --surface:#ffffff; --fg:#1b2420; --muted:#5b6a63; --line:#d9dfdb;
-  --accent:#0f6b4f; --accent-soft:#e3f0ea; --ochre:#9a6a12; --ochre-soft:#f6ecd7;
-  --bad:#a33a2a; --bad-soft:#f7e4e0; --code-bg:#eef1ee; --ink:#13201b; --ink-fg:#e4ebe7; --ink-muted:#9aa9a1;
-  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  /* identidade da documentação (site/.vitepress/theme/custom.css) e do painel: fundo branco, cinzas da Apple,
+     azul #0071e3 (#2997ff no escuro), vermelho do painel para "sem ato", laranja para o enriquecimento e o retry */
+  --bg:#ffffff; --surface:#f5f5f7; --fg:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea;
+  --accent:#0071e3; --accent-soft:#e8f2fd; --ochre:#b25000; --ochre-soft:#fdf1e6;
+  --bad:#d93a39; --bad-soft:#fdecec; --code-bg:rgba(142,150,170,.14);
+  --ink:#000000; --ink-surface:#1c1c1e; --ink-line:#2c2c2e; --ink-fg:#f5f5f7; --ink-muted:#a1a1a6;
+  --mint:#2997ff; --sand:#ff9f0a; --ok:#30d158; --bad-dark:#e66767;
+  --radius:18px; --shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);
+  --f-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-mono:"SF Mono",ui-monospace,Menlo,Monaco,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0c110f;overflow:hidden}
-body{font-family:var(--f-body);color:var(--fg)}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{font-family:var(--f-body);color:var(--fg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .deck{position:fixed;inset:0;display:grid;place-items:center}
 .stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
 .slide{position:absolute;inset:0;background:var(--bg);padding:64px 80px 56px;display:none;flex-direction:column;overflow:hidden}
@@ -28,66 +33,68 @@ body{font-family:var(--f-body);color:var(--fg)}
 .slide.dark{background:var(--ink);color:var(--ink-fg)}
 .slide .foot{position:absolute;left:80px;right:80px;bottom:22px;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
 .slide.dark .foot{color:var(--ink-muted)}
-.eyebrow{font-family:var(--f-mono);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
-.dark .eyebrow{color:#5fc59d}
-h1{font-family:var(--f-display);font-weight:800;font-size:64px;line-height:1.04;margin:0 0 22px;letter-spacing:-.015em;text-wrap:balance}
-h2{font-family:var(--f-display);font-weight:800;font-size:40px;line-height:1.1;margin:0 0 26px;letter-spacing:-.01em;text-wrap:balance;max-width:34ch}
-h3{font-family:var(--f-display);font-weight:700;font-size:20px;margin:0 0 8px}
+.eyebrow{font-family:var(--f-body);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.dark .eyebrow{color:var(--mint)}
+h1{font-family:var(--f-display);font-weight:700;font-size:64px;line-height:1.05;margin:0 0 22px;letter-spacing:-.035em;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:700;font-size:40px;line-height:1.1;margin:0 0 26px;letter-spacing:-.025em;text-wrap:balance;max-width:34ch}
+h3{font-family:var(--f-display);font-weight:700;letter-spacing:-.015em;font-size:20px;margin:0 0 8px}
 p{margin:0 0 14px;font-size:20px;line-height:1.5;max-width:52ch}
 .lead{font-size:24px;color:var(--muted);max-width:44ch}
 .dark .lead{color:var(--ink-muted)}
-code{font-family:var(--f-mono);font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:4px}
-.dark code{background:#22302a;color:var(--ink-fg)}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px}
+.dark code{background:var(--ink-surface);color:var(--ink-fg)}
 ul.b{margin:0;padding:0;list-style:none;display:grid;gap:12px;align-content:start}
 .foot .n{visibility:hidden}
 ul.b li{font-size:20px;line-height:1.45;padding-left:22px;position:relative;max-width:56ch}
-ul.b li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:9px;border-radius:2px;background:var(--accent)}
+ul.b li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;flex:1;min-height:0}
 .cols.r{grid-template-columns:1.1fr .9fr}
 .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.card{background:var(--surface);border:1px solid transparent;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
 .card p{font-size:16.5px;color:var(--muted);margin:0}
-.card.k{border-color:var(--accent);background:var(--accent-soft)}
-.card.o{border-color:var(--ochre);background:var(--ochre-soft)}
-.big{font-family:var(--f-display);font-weight:800;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.card.k{border-color:transparent;background:var(--accent-soft)}
+.card.o{border-color:transparent;background:var(--ochre-soft)}
+.big{font-family:var(--f-display);font-weight:700;letter-spacing:-.03em;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
 .big.s{font-size:46px}
 .lbl{font-size:15px;color:var(--muted);margin-top:6px}
-.q{font-family:var(--f-display);font-weight:800;font-size:46px;line-height:1.12;max-width:22ch;margin:0 0 26px}
-.q em{font-style:normal;color:#5fc59d}
-table{border-collapse:collapse;width:100%;font-size:16.5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.q{font-family:var(--f-display);font-weight:700;letter-spacing:-.03em;font-size:46px;line-height:1.12;max-width:22ch;margin:0 0 26px}
+.q em{font-style:normal;color:var(--mint)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:16.5px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+th{font-family:var(--f-body);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--surface)}
 tr:last-child td{border-bottom:0}
 .pill{display:inline-block;font-family:var(--f-mono);font-size:12px;padding:2px 9px;border-radius:999px;white-space:nowrap}
 .pill.ok{background:var(--accent-soft);color:var(--accent)}
 .pill.warn{background:var(--ochre-soft);color:var(--ochre)}
 .pill.bad{background:var(--bad-soft);color:var(--bad)}
-svg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.4}
+svg .box{fill:#ffffff;stroke:var(--line);stroke-width:1.5}
 svg .box.k{fill:var(--accent-soft);stroke:var(--accent)}
 svg .box.o{fill:var(--ochre-soft);stroke:var(--ochre)}
-svg .box.g{fill:var(--bg);stroke:var(--line)}
-svg .t{fill:var(--fg);font-family:var(--f-display);font-weight:700;font-size:17px}
+svg .box.g{fill:var(--surface);stroke:var(--line)}
+svg .t{fill:var(--fg);font-family:var(--f-display);font-weight:700;letter-spacing:-.015em;font-size:17px}
 svg .s{fill:var(--muted);font-family:var(--f-mono);font-size:13px}
-svg .ln{stroke:var(--muted);stroke-width:1.8;fill:none}
+svg .ln{stroke:#8e8e93;stroke-width:1.8;fill:none}
 svg .ln.o{stroke:var(--ochre)}
-svg .ar{fill:var(--muted)}
+svg .ar{fill:#8e8e93}
 svg .aro{fill:var(--ochre)}
 svg .wt{fill:var(--ochre);font-family:var(--f-mono);font-size:13px}
-.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);align-self:start}
+.shot{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;background:var(--surface);align-self:start}
 .shot img{display:block;width:100%;height:auto}
-pre.cmd{font-family:var(--f-mono);font-size:17px;line-height:1.7;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:0}
+.shot.crop{max-height:440px}
+.shot.crop img{height:440px;object-fit:cover;object-position:top}
+pre.cmd{font-family:var(--f-mono);font-size:17px;line-height:1.7;background:var(--surface);border:1px solid transparent;border-radius:14px;padding:18px 22px;margin:0}
 pre.cmd .c{color:var(--muted)}
 .tl{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:10px;position:relative}
 .tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
-.tl div{position:relative;padding-top:30px;padding-right:14px}
-.tl div::before{content:"";position:absolute;top:2px;left:0;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--muted)}
-.tl div.now::before{background:var(--accent);border-color:var(--accent)}
+.tl>div{position:relative;padding-top:30px;padding-right:14px}
+.tl>div::before{content:"";position:absolute;top:2px;left:0;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--muted)}
+.tl>div.now::before{background:var(--accent);border-color:var(--accent)}
 .tl .d{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
 .tl .ti{font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.25;margin:4px 0 6px}
 .tl .x{font-size:14.5px;color:var(--muted);line-height:1.4}
 .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px}
-.layer{border-radius:10px;padding:18px 20px;border:1px solid var(--line);background:var(--surface)}
+.layer{border-radius:var(--radius);padding:18px 20px;border:2px solid transparent;background:var(--surface);box-shadow:var(--shadow)}
 .layer.now{border:2px solid var(--accent);background:var(--accent-soft)}
 .layer .tag{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
 .layer h3{margin:6px 0 10px;font-size:22px}
@@ -95,11 +102,11 @@ pre.cmd .c{color:var(--muted)}
 .note{font-size:15px;color:var(--muted);margin-top:auto;padding-top:14px;max-width:none}
 .dark .note{color:var(--ink-muted)}
 /* controles */
-.ui{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:12px;color:#9aa9a1;z-index:5}
-.ui button{font-family:var(--f-mono);font-size:13px;background:#1b2621;color:#e4ebe7;border:1px solid #2b3631;border-radius:6px;padding:5px 11px;cursor:pointer}
-.ui button:hover{background:#24332c}
-.ui button:focus-visible{outline:2px solid #5fc59d;outline-offset:2px}
-.bar{position:fixed;left:0;top:0;height:3px;background:#5fc59d;z-index:5;transition:width .2s}
+.ui{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:12px;color:#a1a1a6;z-index:5}
+.ui button{font-family:var(--f-mono);font-size:13px;background:#1c1c1e;color:#f5f5f7;border:1px solid #2c2c2e;border-radius:980px;padding:5px 13px;cursor:pointer}
+.ui button:hover{background:#2c2c2e}
+.ui button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:5;transition:width .2s}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
 @media print{
   @page{size:1280px 720px;margin:0}
@@ -179,18 +186,18 @@ pre.cmd .c{color:var(--muted)}
       <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0,0L10,5L0,10z"/></marker>
       <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="aro" d="M0,0L10,5L0,10z"/></marker>
     </defs>
-    <rect class="box g" x="0" y="0" width="1120" height="44" rx="8"/>
+    <rect class="box g" x="0" y="0" width="1120" height="44" rx="14"/>
     <text class="t" x="18" y="28">Dagster</text><text class="s" x="110" y="28">job mensal · agenda dia 15–28 · retry · backfill · 1 run por vez</text>
-    <rect class="box" x="0" y="90" width="150" height="86" rx="10"/><text class="t" x="14" y="120">Dados abertos</text><text class="s" x="14" y="142">Imprensa Nacional</text><text class="s" x="14" y="160">1 ZIP/mês</text>
-    <rect class="box" x="190" y="90" width="140" height="86" rx="10"/><text class="t" x="204" y="120">Bronze</text><text class="s" x="204" y="142">ZIP como veio</text><text class="s" x="204" y="160">data/bronze/</text>
-    <rect class="box" x="370" y="90" width="170" height="86" rx="10"/><text class="t" x="384" y="120">Postgres 16</text><text class="s" x="384" y="142">OLTP de curadoria</text><text class="s" x="384" y="160">só atos de conselho</text>
-    <rect class="box" x="580" y="90" width="150" height="86" rx="10"/><text class="t" x="594" y="120">Silver</text><text class="s" x="594" y="142">Delta · zstd</text><text class="s" x="594" y="160">silver/atos</text>
-    <rect class="box k" x="770" y="90" width="190" height="86" rx="10"/><text class="t" x="784" y="120">Gold · E3</text><text class="s" x="784" y="142">dbt sobre DuckDB</text><text class="s" x="784" y="160">estrela + 77 testes</text>
-    <rect class="box k" x="1000" y="90" width="120" height="86" rx="10"/><text class="t" x="1014" y="120">Painel</text><text class="s" x="1014" y="142">Streamlit</text><text class="s" x="1014" y="160">só leitura</text>
+    <rect class="box" x="0" y="90" width="150" height="86" rx="14"/><text class="t" x="14" y="120">Dados abertos</text><text class="s" x="14" y="142">Imprensa Nacional</text><text class="s" x="14" y="160">1 ZIP/mês</text>
+    <rect class="box" x="190" y="90" width="140" height="86" rx="14"/><text class="t" x="204" y="120">Bronze</text><text class="s" x="204" y="142">ZIP como veio</text><text class="s" x="204" y="160">data/bronze/</text>
+    <rect class="box" x="370" y="90" width="170" height="86" rx="14"/><text class="t" x="384" y="120">Postgres 16</text><text class="s" x="384" y="142">OLTP de curadoria</text><text class="s" x="384" y="160">só atos de conselho</text>
+    <rect class="box" x="580" y="90" width="150" height="86" rx="14"/><text class="t" x="594" y="120">Silver</text><text class="s" x="594" y="142">Delta · zstd</text><text class="s" x="594" y="160">silver/atos</text>
+    <rect class="box k" x="770" y="90" width="190" height="86" rx="14"/><text class="t" x="784" y="120">Gold · E3</text><text class="s" x="784" y="142">dbt sobre DuckDB</text><text class="s" x="784" y="160">estrela + 77 testes</text>
+    <rect class="box k" x="1000" y="90" width="120" height="86" rx="14"/><text class="t" x="1014" y="120">Painel</text><text class="s" x="1014" y="142">Streamlit</text><text class="s" x="1014" y="160">só leitura</text>
     <path class="ln" d="M150,133 H188" marker-end="url(#a)"/><path class="ln" d="M330,133 H368" marker-end="url(#a)"/>
     <path class="ln" d="M540,133 H578" marker-end="url(#a)"/><path class="ln" d="M730,133 H768" marker-end="url(#a)"/>
     <path class="ln" d="M960,133 H998" marker-end="url(#a)"/>
-    <rect class="box o" x="580" y="236" width="150" height="70" rx="10"/><text class="t" x="594" y="264">silver/mencoes</text><text class="s" x="594" y="286">enriquecimento</text>
+    <rect class="box o" x="580" y="236" width="150" height="70" rx="14"/><text class="t" x="594" y="264">silver/mencoes</text><text class="s" x="594" y="286">enriquecimento</text>
     <path class="ln o" d="M260,176 V271 H578" marker-end="url(#ao)"/>
     <path class="ln o" d="M730,271 H800 V178" marker-end="url(#ao)"/>
     <text class="wt" x="276" y="262">mesmo ZIP: quem CITA um conselho</text>
@@ -267,13 +274,13 @@ pre.cmd .c{color:var(--muted)}
   <div class="cols r">
     <svg viewBox="0 0 640 400" style="width:100%;height:auto" role="img" aria-label="dim_conselho no centro ligada a fct_ato, fct_conselho_mes e fct_mencao; mart_vitalidade e freshness_vitalidade abaixo">
       <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0,0L10,5L0,10z"/></marker></defs>
-      <rect class="box" x="0" y="10" width="190" height="72" rx="10"/><text class="t" x="14" y="40">fct_ato</text><text class="s" x="14" y="62">1 por matéria · 458</text>
-      <rect class="box" x="225" y="10" width="190" height="72" rx="10"/><text class="t" x="239" y="40">fct_conselho_mes</text><text class="s" x="239" y="62">conselho × mês · 177</text>
-      <rect class="box" x="450" y="10" width="190" height="72" rx="10"/><text class="t" x="464" y="40">fct_mencao</text><text class="s" x="464" y="62">citação × conselho</text>
-      <rect class="box k" x="180" y="150" width="280" height="76" rx="10"/><text class="t" x="196" y="182">dim_conselho · SCD tipo 2</text><text class="s" x="196" y="206">62 linhas · 59 conselhos</text>
+      <rect class="box" x="0" y="10" width="190" height="72" rx="14"/><text class="t" x="14" y="40">fct_ato</text><text class="s" x="14" y="62">1 por matéria · 458</text>
+      <rect class="box" x="225" y="10" width="190" height="72" rx="14"/><text class="t" x="239" y="40">fct_conselho_mes</text><text class="s" x="239" y="62">conselho × mês · 177</text>
+      <rect class="box" x="450" y="10" width="190" height="72" rx="14"/><text class="t" x="464" y="40">fct_mencao</text><text class="s" x="464" y="62">citação × conselho</text>
+      <rect class="box k" x="180" y="150" width="280" height="76" rx="14"/><text class="t" x="196" y="182">dim_conselho · SCD tipo 2</text><text class="s" x="196" y="206">62 linhas · 59 conselhos</text>
       <path class="ln" d="M95,82 L230,150"/><path class="ln" d="M320,82 V150"/><path class="ln" d="M545,82 L410,150"/>
-      <rect class="box o" x="60" y="290" width="240" height="72" rx="10"/><text class="t" x="76" y="320">mart_vitalidade</text><text class="s" x="76" y="342">1 por conselho · a resposta</text>
-      <rect class="box o" x="340" y="290" width="240" height="72" rx="10"/><text class="t" x="356" y="320">freshness_vitalidade</text><text class="s" x="356" y="342">view · o SLA</text>
+      <rect class="box o" x="60" y="290" width="240" height="72" rx="14"/><text class="t" x="76" y="320">mart_vitalidade</text><text class="s" x="76" y="342">1 por conselho · a resposta</text>
+      <rect class="box o" x="340" y="290" width="240" height="72" rx="14"/><text class="t" x="356" y="320">freshness_vitalidade</text><text class="s" x="356" y="342">view · o SLA</text>
       <path class="ln" d="M280,226 L220,288" marker-end="url(#m1)"/><path class="ln" d="M300,326 H338" marker-end="url(#m1)"/>
     </svg>
     <ul class="b">
@@ -313,10 +320,10 @@ pre.cmd .c{color:var(--muted)}
   <h2>Um projeto dbt em camadas: cada uma só lê a anterior</h2>
   <svg viewBox="0 0 1120 220" style="width:100%;height:auto" role="img" aria-label="Camadas do dbt: fontes, staging em view, marts em tabela, gold">
     <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0,0L10,5L0,10z"/></marker></defs>
-    <rect class="box" x="0" y="10" width="250" height="190" rx="10"/><text class="t" x="16" y="40">Fontes</text><text class="s" x="16" y="64">silver.atos (delta_scan)</text><text class="s" x="16" y="86">silver.mencoes</text><text class="s" x="16" y="108">oltp.orgao_nome</text><text class="s" x="16" y="130">oltp.orgao · oltp.conselho</text><text class="s" x="16" y="170">Postgres em READ_ONLY</text>
-    <rect class="box" x="290" y="10" width="250" height="190" rx="10"/><text class="t" x="306" y="40">Staging · view</text><text class="s" x="306" y="64">stg_atos</text><text class="s" x="306" y="86">stg_orgao · stg_orgao_nome</text><text class="s" x="306" y="108">stg_conselho · stg_mencoes</text><text class="s" x="306" y="170">limpa, sem regra de negócio</text>
-    <rect class="box k" x="580" y="10" width="290" height="190" rx="10"/><text class="t" x="596" y="40">Marts · tabela</text><text class="s" x="596" y="64">dim_conselho</text><text class="s" x="596" y="86">fct_ato · fct_conselho_mes</text><text class="s" x="596" y="108">fct_mencao · mart_vitalidade</text><text class="s" x="596" y="130">freshness_vitalidade (view)</text><text class="s" x="596" y="170">a regra de negócio</text>
-    <rect class="box o" x="910" y="10" width="210" height="190" rx="10"/><text class="t" x="926" y="40">Gold</text><text class="s" x="926" y="64">conselhos.duckdb</text><text class="s" x="926" y="86">um arquivo,</text><text class="s" x="926" y="108">sem servidor</text><text class="s" x="926" y="170">make gold</text>
+    <rect class="box" x="0" y="10" width="250" height="190" rx="14"/><text class="t" x="16" y="40">Fontes</text><text class="s" x="16" y="64">silver.atos (delta_scan)</text><text class="s" x="16" y="86">silver.mencoes</text><text class="s" x="16" y="108">oltp.orgao_nome</text><text class="s" x="16" y="130">oltp.orgao · oltp.conselho</text><text class="s" x="16" y="170">Postgres em READ_ONLY</text>
+    <rect class="box" x="290" y="10" width="250" height="190" rx="14"/><text class="t" x="306" y="40">Staging · view</text><text class="s" x="306" y="64">stg_atos</text><text class="s" x="306" y="86">stg_orgao · stg_orgao_nome</text><text class="s" x="306" y="108">stg_conselho · stg_mencoes</text><text class="s" x="306" y="170">limpa, sem regra de negócio</text>
+    <rect class="box k" x="580" y="10" width="290" height="190" rx="14"/><text class="t" x="596" y="40">Marts · tabela</text><text class="s" x="596" y="64">dim_conselho</text><text class="s" x="596" y="86">fct_ato · fct_conselho_mes</text><text class="s" x="596" y="108">fct_mencao · mart_vitalidade</text><text class="s" x="596" y="130">freshness_vitalidade (view)</text><text class="s" x="596" y="170">a regra de negócio</text>
+    <rect class="box o" x="910" y="10" width="210" height="190" rx="14"/><text class="t" x="926" y="40">Gold</text><text class="s" x="926" y="64">conselhos.duckdb</text><text class="s" x="926" y="86">um arquivo,</text><text class="s" x="926" y="108">sem servidor</text><text class="s" x="926" y="170">make gold</text>
     <path class="ln" d="M250,105 H288" marker-end="url(#m2)"/><path class="ln" d="M540,105 H578" marker-end="url(#m2)"/><path class="ln" d="M870,105 H908" marker-end="url(#m2)"/>
   </svg>
   <p style="margin-top:22px">Cada transformação é um <code>select</code> versionado. O dbt descobre a ordem pelo <code>ref()</code>, cria tabelas e views e roda os testes logo depois de cada modelo. Se a fonte mudar, só o staging muda. Ficou de fora: o SQLMesh, mais poderoso no incremental, que este volume não pede.</p>
@@ -356,12 +363,12 @@ pre.cmd .c{color:var(--muted)}
     <div>
       <svg viewBox="0 0 640 300" style="width:100%;height:auto" role="img" aria-label="Grafo: agenda dispara atos_do_mes, que alimenta silver/atos e silver/mencoes, que alimentam a gold">
         <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0,0L10,5L0,10z"/></marker></defs>
-        <rect class="box g" x="0" y="10" width="170" height="64" rx="10"/><text class="t" x="14" y="38">Agenda</text><text class="s" x="14" y="60">15–28, 6h BRT</text>
+        <rect class="box g" x="0" y="10" width="170" height="64" rx="14"/><text class="t" x="14" y="38">Agenda</text><text class="s" x="14" y="60">15–28, 6h BRT</text>
         <path class="ln" d="M85,74 V112" marker-end="url(#m3)"/>
-        <rect class="box k" x="0" y="114" width="170" height="80" rx="10"/><text class="t" x="14" y="144">atos_do_mes</text><text class="s" x="14" y="166">fetch + persist</text>
-        <rect class="box k" x="225" y="96" width="180" height="62" rx="10"/><text class="t" x="239" y="124">silver/atos</text><text class="s" x="239" y="145">python -m lake</text>
-        <rect class="box k" x="225" y="186" width="180" height="62" rx="10"/><text class="t" x="239" y="214">silver/mencoes</text><text class="s" x="239" y="235">python -m mencoes</text>
-        <rect class="box k" x="460" y="130" width="180" height="80" rx="10"/><text class="t" x="474" y="160">gold</text><text class="s" x="474" y="182">dbt build</text>
+        <rect class="box k" x="0" y="114" width="170" height="80" rx="14"/><text class="t" x="14" y="144">atos_do_mes</text><text class="s" x="14" y="166">fetch + persist</text>
+        <rect class="box k" x="225" y="96" width="180" height="62" rx="14"/><text class="t" x="239" y="124">silver/atos</text><text class="s" x="239" y="145">python -m lake</text>
+        <rect class="box k" x="225" y="186" width="180" height="62" rx="14"/><text class="t" x="239" y="214">silver/mencoes</text><text class="s" x="239" y="235">python -m mencoes</text>
+        <rect class="box k" x="460" y="130" width="180" height="80" rx="14"/><text class="t" x="474" y="160">gold</text><text class="s" x="474" y="182">dbt build</text>
         <path class="ln" d="M170,140 H223" marker-end="url(#m3)"/><path class="ln" d="M170,170 C200,170 200,217 223,217" marker-end="url(#m3)"/>
         <path class="ln" d="M405,127 C432,127 432,160 458,160" marker-end="url(#m3)"/><path class="ln" d="M405,217 C432,217 432,182 458,182" marker-end="url(#m3)"/>
         <text class="wt" x="225" y="285">RetryPolicy 3× / 30 s em cada asset · 1 run por vez</text>
@@ -509,8 +516,8 @@ pre.cmd .c{color:var(--muted)}
   <h2 style="max-width:none">A resposta, em números</h2>
   <div class="cols4" style="margin-bottom:28px">
     <div><div class="big">59</div><div class="lbl" style="color:var(--ink-muted)">conselhos no escopo</div></div>
-    <div><div class="big" style="color:#5fc59d">26</div><div class="lbl" style="color:var(--ink-muted)">ativos</div></div>
-    <div><div class="big" style="color:#e0b35c">33</div><div class="lbl" style="color:var(--ink-muted)">sem ato no período coberto</div></div>
+    <div><div class="big" style="color:var(--mint)">26</div><div class="lbl" style="color:var(--ink-muted)">ativos</div></div>
+    <div><div class="big" style="color:var(--bad-dark)">33</div><div class="lbl" style="color:var(--ink-muted)">sem ato no período coberto</div></div>
     <div><div class="big">77/77</div><div class="lbl" style="color:var(--ink-muted)">testes do dbt em PASS</div></div>
   </div>
   <div class="cols3">
@@ -526,7 +533,7 @@ pre.cmd .c{color:var(--muted)}
   <p class="eyebrow">Item 8</p>
   <h2>O painel responde à pergunta na primeira linha</h2>
   <div class="cols r">
-    <div class="shot"><img src="painel.png" alt="Painel em Streamlit: título com a pergunta, 26 ativos, 0 em silêncio, 33 sem ato no período coberto, aviso sobre o limite provisório e a tabela por conselho"></div>
+    <div class="shot crop"><img src="painel.png" alt="Painel em Streamlit, DOU de 07 a 09/2026: título com a pergunta, 26 ativos, 0 em silêncio, 33 sem ato no período coberto, 10 sem ato próprio mas citados, a barra da situação, o aviso sobre o limite provisório e as abas Resposta, Conselho a conselho, O que decidem e Como ler"></div>
     <ul class="b">
       <li>Lê <strong>só a gold</strong>, em modo somente leitura; nunca fala com o Postgres.</li>
       <li>Situação por conselho, marca de participação social da pesquisadora e "Citado por outros órgãos".</li>
@@ -621,7 +628,7 @@ pre.cmd .c{color:var(--muted)}
 <section class="slide dark">
   <p class="eyebrow">Como conferir</p>
   <h2 style="max-width:none">Do zero, numa máquina limpa</h2>
-<pre class="cmd" style="background:#1b2621;border-color:#2b3631;color:var(--ink-fg)">git clone https://github.com/Luidooo/conselhos-vivos.git &amp;&amp; cd conselhos-vivos
+<pre class="cmd" style="background:var(--ink-surface);border-color:var(--ink-line);color:var(--ink-fg)">git clone https://github.com/Luidooo/conselhos-vivos.git &amp;&amp; cd conselhos-vivos
 make setup                                  <span class="c" style="color:var(--ink-muted)"># .env, Postgres, migrações, planilha</span>
 make test                                   <span class="c" style="color:var(--ink-muted)"># inclui orquestrador e painel</span>
 make demo-backfill DE=2026-07 ATE=2026-09   <span class="c" style="color:var(--ink-muted)"># três meses do DOU pelo Dagster</span>
