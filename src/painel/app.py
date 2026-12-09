@@ -7,10 +7,12 @@ import streamlit as st
 st.set_page_config(page_title="Conselhos Vivos", layout="wide")
 
 DOCS = "https://luidooo.github.io/conselhos-vivos/"
-GOLD = os.environ.get("PAINEL_GOLD", "/data/gold/conselhos.duckdb")
+# Sem PAINEL_GOLD (Streamlit Community Cloud), lê a cópia da gold versionada no repositório.
+REPO_GOLD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "gold")
+GOLD = os.environ.get("PAINEL_GOLD", os.path.join(REPO_GOLD, "conselhos.duckdb"))
 # As métricas da camada semântica (ADR 0011), exportadas pelo make metricas ou pelo job mensal: o painel não
 # recalcula o que o MetricFlow define.
-METRICAS = os.environ.get("PAINEL_METRICAS", "/data/gold/metricas")
+METRICAS = os.environ.get("PAINEL_METRICAS", os.path.join(REPO_GOLD, "metricas"))
 
 # O modo que o Streamlit escolheu (o do sistema, ou o que a pessoa trocou no menu). Sem navegador, como no AppTest,
 # não há tema: vale o claro.
