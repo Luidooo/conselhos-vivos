@@ -1,0 +1,6 @@
+# Só o Streamlit Community Cloud lê este arquivo: ele roda o painel da raiz do repositório.
+# No compose, o painel roda de src/painel e usa src/painel/.streamlit/config.toml.
+# Lá não há Postgres nem chave da API, e a Revisar grava no banco sem login: o menu some
+# e fica só a página principal, que lê a gold versionada.
+[client]
+showSidebarNavigation = false
